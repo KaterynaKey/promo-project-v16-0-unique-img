@@ -333,6 +333,49 @@ function wrapSignatureImg(htmlContent) {
 
 //signature-img-end
 
+//footer new logic start
+function wrapFooterBlock(htmlContent) {
+    return htmlContent.replace(/ftr-s([\s\S]*?)ftr-e/gi, function (match, content) {
+        return `
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:12px;font-style:normal;font-weight:normal;line-height:1.5;text-align:left;color:#000000; padding-top: 25px; padding-bottom: 15px;">
+                  <div style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:12px;font-style:normal;font-weight:normal;line-height:1.5;text-align:left;color:#000000;">
+                    ${content}
+                  </div>
+                </td>
+            </tr>
+            <tr>
+               <td style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:18px;font-style:normal;font-weight:normal;line-height:1.5;text-align:left;color:#000000;padding-top: 15px; padding-bottom: 15px;">
+                  <div style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:18px;font-style:normal;font-weight:normal;line-height:1.5;text-align:left;color:#000000;">
+        `;
+    });
+}
+
+function wrapFooterCenterBlock(htmlContent) {
+    return htmlContent.replace(/ftr-c([\s\S]*?)ftr-c-e/gi, function (match, content) {
+        return `
+                    </div>
+                </td>
+            </tr>
+            <tr>
+                <td align="center" style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:12px;font-style:normal;font-weight:normal;line-height:1.5;text-align:center;color:#000000; padding-top: 25px; padding-bottom: 15px;">
+                  <div style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:12px;font-style:normal;font-weight:normal;line-height:1.5;text-align:center;color:#000000;">
+                    ${content}
+                  </div>
+                </td>
+            </tr>
+            <tr>
+               <td style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:18px;font-style:normal;font-weight:normal;line-height:1.5;text-align:left;color:#000000;padding-top: 15px; padding-bottom: 15px;">
+                  <div style="font-family:'Roboto', Arial, Helvetica, sans-serif;font-size:18px;font-style:normal;font-weight:normal;line-height:1.5;text-align:left;color:#000000;">
+        `;
+    });
+}
+
+//footer new logic end
+
 //one br start
 function addOneBr(htmlContent) {
     return htmlContent.replace(/ю/gi, function (match, content) {
@@ -705,6 +748,8 @@ function exportHTML() {
     editorContent = wrapRightSideImg(editorContent);
     editorContent = wrapLeftSideImg(editorContent);
     editorContent = wrapSignatureImg(editorContent);
+    editorContent = wrapFooterBlock(editorContent);
+    editorContent = wrapFooterCenterBlock(editorContent);
     editorContent = cleanEmptyHtmlTags(editorContent);
     editorContent = wrapContentInFullTableStructure(editorContent);
     editorContent = addOneBr(editorContent);
